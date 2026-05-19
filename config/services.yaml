@@ -1,0 +1,21 @@
+parameters:
+    open_exchange_rates_api_key: '%env(OPEN_EXCHANGE_RATES_API_KEY)%'
+    open_exchange_rates_base_url: '%env(OPEN_EXCHANGE_RATES_BASE_URL)%'
+    exchange_rates_cache_ttl: '%env(int:EXCHANGE_RATES_CACHE_TTL)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Kernel.php'
+
+    App\Service\Currency\OpenExchangeRatesClient:
+        arguments:
+            $apiKey: '%open_exchange_rates_api_key%'
+            $baseUrl: '%open_exchange_rates_base_url%'
+            $cacheTtl: '%exchange_rates_cache_ttl%'
